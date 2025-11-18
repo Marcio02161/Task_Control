@@ -22,3 +22,4 @@ Uma aplicação web moderna para gerenciar suas tarefas diárias, construída co
 1. **Clone o repositório:**
    ```bash
    git clone https://github.com/seu-usuario/nome-do-repositorio.git"# Task_Control" 
+<img width="1919" height="920" alt="image" src="https://github.com/user-attachments/assets/458e08ff-aab9-4efb-a5d0-281dcb1b52c1" />
