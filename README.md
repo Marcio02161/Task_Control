@@ -12,7 +12,7 @@ Uma aplicação web moderna para gerenciar suas tarefas diárias, construída co
 
 ## 🛠️ Tecnologias
 
-- **Backend:** Flask, SQLAlchemy
+- **Backend:** Python, Flask, SQLAlchemy
 - **Frontend:** HTML5, CSS3, JavaScript
 - **Database:** SQLite
 - **Ícones:** Font Awesome
