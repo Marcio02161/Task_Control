@@ -99,9 +99,33 @@
             transition: transform 0.2s;
         }
 
-        .task-item:hover {
-            transform: translateX(5px);
-        }
+	        .task-item:hover {
+	            transform: translateX(5px);
+	        }
+	
+	        .priority-high {
+	            border-left: 5px solid #dc3545; /* Vermelho */
+	        }
+	
+	        .priority-medium {
+	            border-left: 5px solid #ffc107; /* Amarelo */
+	        }
+	
+	        .priority-low {
+	            border-left: 5px solid #28a745; /* Verde */
+	        }
+	
+	        .task-info {
+	            display: flex;
+	            flex-direction: column;
+	            flex: 1;
+	        }
+	
+	        .task-metadata {
+	            font-size: 0.8rem;
+	            color: #6c757d;
+	            margin-top: 5px;
+	        }
 
         .task-item.completed {
             opacity: 0.7;
@@ -253,6 +277,11 @@
             <!-- Formulário de Adição -->
             <form action="/create" method="POST" class="input-group">
                 <input type="text" name="description" class="task-input" placeholder="Adicione uma nova tarefa..." required>
+                <select name="priority" class="task-input" style="flex: 0.5; min-width: 100px;">
+                    <option value="3">Baixa</option>
+                    <option value="2">Média</option>
+                    <option value="1">Alta</option>
+                </select>
                 <button type="submit" class="add-btn">
                     <i class="fas fa-plus"></i> Adicionar
                 </button>
@@ -261,8 +290,9 @@
             <!-- Lista de Tarefas -->
             <div class="tasks-list">
                 {% if tasks %}
-                    {% for task in tasks %}
-                        <div class="task-item {% if task.is_completed %}completed{% endif %}">
+	                    {% for task in tasks %}
+	                        {% set priority_class = 'priority-high' if task.priority == 1 else ('priority-medium' if task.priority == 2 else 'priority-low') %}
+	                        <div class="task-item {% if task.is_completed %}completed{% endif %} {{ priority_class }}">
                             <!-- Checkbox de Conclusão -->
                             <form action="/toggle/{{ task.id }}" method="POST" style="display: inline;">
                                 <button type="submit" class="task-checkbox">
@@ -271,10 +301,11 @@
                                 </button>
                             </form>
 
-                            <!-- Descrição da Tarefa -->
-                            <div class="task-content">
-                                <span class="task-text">{{ task.description }}</span>
-                            </div>
+	                            <!-- Descrição da Tarefa -->
+	                            <div class="task-content task-info">
+	                                <span class="task-text">{{ task.description }}</span>
+	                                <span class="task-metadata">Prioridade: {{ 'Alta' if task.priority == 1 else ('Média' if task.priority == 2 else 'Baixa') }}</span>
+	                            </div>
 
                             <!-- Ações -->
                             <div class="task-actions">

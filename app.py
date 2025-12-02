@@ -14,6 +14,7 @@ class Task(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     description = db.Column(db.String(200), nullable=False)
     is_completed = db.Column(db.Boolean, default=False)
+    priority = db.Column(db.Integer, default=3) # 1=Alta, 2=Média, 3=Baixa
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     
     def to_dict(self):
@@ -21,23 +22,30 @@ class Task(db.Model):
             'id': self.id,
             'description': self.description,
             'is_completed': self.is_completed,
+            'priority': self.priority,
             'created_at': self.created_at.strftime('%d/%m/%Y %H:%M')
         }
 
 @app.route('/')
 def index():
-    tasks = Task.query.order_by(Task.created_at.desc()).all()
+    # Ordena por prioridade (1=Alta, 2=Média, 3=Baixa) e depois por data de criação (mais recente primeiro)
+    tasks = Task.query.order_by(Task.priority.asc(), Task.created_at.desc()).all()
     return render_template('index.html', tasks=tasks)
 
 @app.route('/create', methods=["POST"])
 def create_task():
     description = request.form['description'].strip()
+    # Obtém a prioridade do formulário, garantindo que seja um inteiro e com valor padrão 3 (Baixa)
+    try:
+        priority = int(request.form.get('priority', 3))
+    except ValueError:
+        priority = 3 # Fallback se o valor não for um número
     
     if not description:
         flash('A descrição da tarefa não pode estar vazia!', 'error')
         return redirect('/')
     
-    new_task = Task(description=description)
+    new_task = Task(description=description, priority=priority)
     db.session.add(new_task)
     db.session.commit()
     flash('Tarefa criada com sucesso!', 'success')
